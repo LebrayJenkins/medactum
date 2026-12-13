@@ -1,0 +1,168 @@
+.app {
+    min-height: 100vh;
+}
+
+/* Header */
+
+.app-header {
+    padding: 24px 32px;
+    background-color: var(--surface);
+    border-bottom: 1px solid var(--border);
+}
+
+.app-header h1 {
+    margin: 0;
+    font-size: 28px;
+    color: var(--primary);
+}
+
+.app-header p {
+    margin: 8px 0 0;
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+/* Main layout */
+
+.app-layout {
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+    min-height: calc(100vh - 106px);
+}
+
+/* Sidebar */
+
+.sidebar {
+    padding: 24px;
+    background-color: var(--surface);
+    border-right: 1px solid var(--border);
+}
+
+/* Command list */
+
+.command-list {
+    padding: 32px;
+}
+
+/* Responsive layout */
+
+@media (max-width: 700px) {
+    .app-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+    }
+}
+
+/* Sidebar navigation */
+
+.sidebar h2 {
+    margin: 0 0 20px;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-secondary);
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.sidebar button {
+    width: 100%;
+    padding: 12px 14px;
+    background-color: transparent;
+    color: var(--text-primary);
+    border: 1px solid transparent;
+    border-radius: 6px;
+    text-align: left;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.sidebar button:hover {
+    background-color: var(--background);
+    color: var(--primary);
+}
+
+.sidebar button:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+/* Command list heading */
+
+.command-list h2 {
+    margin: 0 0 24px;
+    font-size: 24px;
+}
+
+/* Search field */
+
+.command-list input {
+    width: 100%;
+    padding: 14px 16px;
+    margin-bottom: 24px;
+    background-color: var(--surface);
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.command-list input::placeholder {
+    color: var(--text-secondary);
+}
+
+.command-list input:focus {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+/* Command card */
+
+.command-card {
+    padding: 20px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 16px;
+}
+
+.command-card h3 {
+    margin: 0 0 12px;
+    font-size: 18px;
+}
+
+.command-card p {
+    margin: 0 0 16px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+/* Copy button */
+
+.command-card button {
+    padding: 10px 16px;
+    background-color: transparent;
+    color: var(--primary);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    transition: background-color 0.2s;
+}
+
+.command-card button:hover {
+    background-color: var(--background);
+    border-color: var(--primary);
+}
+
+.command-card button:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
