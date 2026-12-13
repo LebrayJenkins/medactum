@@ -85,20 +85,53 @@ function CommandCard({
 
                     <button
                         type="button"
-                        className="edit-button"
+                        className="edit-button icon-button"
                         onClick={() => onEditCommand(command)}
                         aria-label={`Redigera ${commandLabel}`}
+                        title="Redigera kommando"
                     >
-                        Redigera
+                        <svg
+                            width="16"
+                            height="16"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            aria-hidden="true"
+                            focusable="false"
+                        >
+                            <path d="M16 3l5 5L8 21H3v-5L16 3z" />
+                            <path d="M13 6l5 5" />
+                        </svg>
                     </button>
 
                     <button
                         type="button"
-                        className="delete-button"
+                        className="delete-button icon-button"
                         onClick={handleDelete}
                         aria-label={`Radera ${commandLabel}`}
+                        title="Radera kommando"
                     >
-                        Radera
+                        <svg
+                            width="16"
+                            height="16"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            aria-hidden="true"
+                            focusable="false"
+                        >
+                            <path d="M3 6h18" />
+                            <path d="M5 6l1 15h12l1-15" />
+                            <path d="M9 6V3h6v3" />
+                            <path d="M10 10v7" />
+                            <path d="M14 10v7" />
+                        </svg>
                     </button>
 
                 </div>

@@ -124,3 +124,23 @@
     background-color: #ff7b7210;
     border-color: #ff7b72;
 }
+
+/* Icon buttons */
+
+.command-card .icon-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+}
+
+/* Responsive icon buttons */
+
+@media (max-width: 700px) {
+    .command-card .icon-button {
+        width: 44px;
+        height: 44px;
+    }
+}
