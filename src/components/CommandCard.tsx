@@ -4,16 +4,21 @@ import { copyToClipboard } from '../utils/clipboard'
 
 interface CommandCardProps {
     command: Command;
+    isFavorite: boolean;
+    onToggleFavorite: (commandId: string) => void;
 }
 
-function CommandCard({ command }: CommandCardProps) {
+function CommandCard({
+    command,
+    isFavorite,
+    onToggleFavorite
+}: CommandCardProps) {
 
     const [copied, setCopied] = useState(false)
 
     async function handleCopy() {
         try {
             await copyToClipboard(command.text)
-
             setCopied(true)
 
             setTimeout(() => {
@@ -27,7 +32,21 @@ function CommandCard({ command }: CommandCardProps) {
 
     return (
         <article className="command-card">
-            <h3>{command.title}</h3>
+
+            <div className="command-card-header">
+                <h3>{command.title}</h3>
+
+                <button
+                    type="button"
+                    className={`favorite-button ${isFavorite ? 'is-favorite' : ''}`}
+                    onClick={() => onToggleFavorite(command.id)}
+                    aria-label={`Favoritmarkera ${command.title}`}
+                    aria-pressed={isFavorite}
+                >
+                    {isFavorite ? '★' : '☆'}
+                </button>
+            </div>
+
             <p>{command.text}</p>
 
             <button
@@ -39,6 +58,7 @@ function CommandCard({ command }: CommandCardProps) {
             >
                 {copied ? 'Kopierat!' : 'Kopiera'}
             </button>
+
         </article>
     )
 }

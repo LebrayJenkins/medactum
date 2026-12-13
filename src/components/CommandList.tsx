@@ -4,9 +4,15 @@ import CommandCard from './CommandCard'
 
 interface CommandListProps {
     selectedCategory: string;
+    favoriteIds: string[];
+    onToggleFavorite: (commandId: string) => void;
 }
 
-function CommandList({ selectedCategory }: CommandListProps) {
+function CommandList({
+    selectedCategory,
+    favoriteIds,
+    onToggleFavorite
+}: CommandListProps) {
 
     const [searchQuery, setSearchQuery] = useState("")
 
@@ -14,7 +20,9 @@ function CommandList({ selectedCategory }: CommandListProps) {
 
         const matchesCategory =
             selectedCategory === "Alla kommandon" ||
-            command.category === selectedCategory
+            (selectedCategory === "Favoriter"
+                ? favoriteIds.includes(command.id)
+                : command.category === selectedCategory)
 
         const matchesSearch =
             command.title.toLowerCase().includes(searchQuery.toLowerCase().trim()) ||
@@ -45,6 +53,8 @@ function CommandList({ selectedCategory }: CommandListProps) {
                 <CommandCard
                     key={command.id}
                     command={command}
+                    isFavorite={favoriteIds.includes(command.id)}
+                    onToggleFavorite={onToggleFavorite}
                 />
             ))}
         </main>

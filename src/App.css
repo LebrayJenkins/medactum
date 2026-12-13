@@ -193,3 +193,38 @@
     border: 1px dashed var(--border);
     border-radius: 8px;
 }
+
+/* Command card header */
+
+.command-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.command-card-header h3 {
+    margin: 0;
+}
+
+/* Favorite button */
+
+.command-card .favorite-button {
+    padding: 4px 8px;
+    font-size: 24px;
+    line-height: 1;
+    color: var(--text-secondary);
+    background-color: transparent;
+    border: 1px solid transparent;
+}
+
+.command-card .favorite-button:hover {
+    color: #e3b341;
+    background-color: transparent;
+    border-color: transparent;
+}
+
+.command-card .favorite-button.is-favorite {
+    color: #e3b341;
+}
