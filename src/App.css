@@ -362,3 +362,41 @@
         width: 100%;
     }
 }
+
+/* Command card actions */
+
+.command-card-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.command-card-management {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* Edit button */
+
+.command-card .edit-button {
+    color: var(--text-secondary);
+}
+
+.command-card .edit-button:hover {
+    color: var(--primary);
+    border-color: var(--primary);
+}
+
+/* Delete button */
+
+.command-card .delete-button {
+    color: #ff7b72;
+}
+
+.command-card .delete-button:hover {
+    background-color: #ff7b7210;
+    border-color: #ff7b72;
+}

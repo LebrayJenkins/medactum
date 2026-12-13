@@ -4,15 +4,21 @@ import type { Command } from '../types/command'
 import { categories } from '../data/categories'
 
 interface CommandFormProps {
-    onAddCommand: (command: Command) => void;
+    onSaveCommand: (command: Command) => void;
+    initialCommand?: Command;
 }
 
-function CommandForm({ onAddCommand }: CommandFormProps) {
+function CommandForm({
+    onSaveCommand,
+    initialCommand
+}: CommandFormProps) {
 
-    const [title, setTitle] = useState("")
-    const [text, setText] = useState("")
-    const [category, setCategory] = useState("Ambulans")
+    const [title, setTitle] = useState(initialCommand?.title ?? "")
+    const [text, setText] = useState(initialCommand?.text ?? "")
+    const [category, setCategory] = useState(initialCommand?.category ?? "Ambulans")
     const [error, setError] = useState("")
+
+    const isEditing = initialCommand !== undefined
 
     const availableCategories = categories.filter(
         (category) =>
@@ -36,14 +42,14 @@ function CommandForm({ onAddCommand }: CommandFormProps) {
             return
         }
 
-        const newCommand: Command = {
-            id: crypto.randomUUID(),
+        const savedCommand: Command = {
+            id: initialCommand?.id ?? crypto.randomUUID(),
             title: trimmedTitle,
             text: trimmedText,
             category: category
         }
 
-        onAddCommand(newCommand)
+        onSaveCommand(savedCommand)
 
         setTitle("")
         setText("")
@@ -54,7 +60,9 @@ function CommandForm({ onAddCommand }: CommandFormProps) {
     return (
         <form className="command-form" onSubmit={handleSubmit}>
 
-            <h2>Lägg till kommando</h2>
+            <h2>
+                {isEditing ? "Redigera kommando" : "Lägg till kommando"}
+            </h2>
 
             <div className="form-group">
                 <label htmlFor="command-title">Rubrik</label>
@@ -106,7 +114,7 @@ function CommandForm({ onAddCommand }: CommandFormProps) {
             )}
 
             <button type="submit">
-                Spara kommando
+                {isEditing ? "Spara ändringar" : "Spara kommando"}
             </button>
 
         </form>

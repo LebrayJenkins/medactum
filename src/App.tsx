@@ -29,6 +29,28 @@ function App() {
         ])
     }
 
+    function updateCommand(updatedCommand: Command) {
+        setCommandList((previousCommands) =>
+            previousCommands.map((command) =>
+                command.id === updatedCommand.id
+                    ? updatedCommand
+                    : command
+            )
+        )
+    }
+
+    function deleteCommand(commandId: string) {
+        setCommandList((previousCommands) =>
+            previousCommands.filter((command) =>
+                command.id !== commandId
+            )
+        )
+
+        setFavoriteIds((previousIds) =>
+            previousIds.filter((id) => id !== commandId)
+        )
+    }
+
     return (
         <div className="app">
             <Header />
@@ -45,6 +67,8 @@ function App() {
                     favoriteIds={favoriteIds}
                     onToggleFavorite={toggleFavorite}
                     onAddCommand={addCommand}
+                    onUpdateCommand={updateCommand}
+                    onDeleteCommand={deleteCommand}
                 />
             </div>
         </div>

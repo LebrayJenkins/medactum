@@ -9,6 +9,8 @@ interface CommandListProps {
     favoriteIds: string[];
     onToggleFavorite: (commandId: string) => void;
     onAddCommand: (command: Command) => void;
+    onUpdateCommand: (command: Command) => void;
+    onDeleteCommand: (commandId: string) => void;
 }
 
 function CommandList({
@@ -16,11 +18,14 @@ function CommandList({
     selectedCategory,
     favoriteIds,
     onToggleFavorite,
-    onAddCommand
+    onAddCommand,
+    onUpdateCommand,
+    onDeleteCommand
 }: CommandListProps) {
 
     const [searchQuery, setSearchQuery] = useState("")
     const [showForm, setShowForm] = useState(false)
+    const [editingCommand, setEditingCommand] = useState<Command | null>(null)
 
     const filteredCommands = commands.filter((command) => {
 
@@ -37,9 +42,34 @@ function CommandList({
         return matchesCategory && matchesSearch
     })
 
-    function handleAddCommand(command: Command) {
-        onAddCommand(command)
+    function handleSaveCommand(command: Command) {
+        if (editingCommand) {
+            onUpdateCommand(command)
+        } else {
+            onAddCommand(command)
+        }
+
+        setEditingCommand(null)
         setShowForm(false)
+    }
+
+    function handleEditCommand(command: Command) {
+        setEditingCommand(command)
+        setShowForm(true)
+    }
+
+    function handleDeleteCommand(commandId: string) {
+        onDeleteCommand(commandId)
+
+        if (editingCommand?.id === commandId) {
+            setEditingCommand(null)
+            setShowForm(false)
+        }
+    }
+
+    function handleToggleForm() {
+        setEditingCommand(null)
+        setShowForm((previous) => !previous)
     }
 
     return (
@@ -51,7 +81,7 @@ function CommandList({
                 <button
                     type="button"
                     className="add-command-button"
-                    onClick={() => setShowForm((previous) => !previous)}
+                    onClick={handleToggleForm}
                     aria-expanded={showForm}
                 >
                     {showForm ? 'Avbryt' : '+ Lägg till kommando'}
@@ -59,7 +89,11 @@ function CommandList({
             </div>
 
             {showForm && (
-                <CommandForm onAddCommand={handleAddCommand} />
+                <CommandForm
+                    key={editingCommand?.id ?? "new"}
+                    initialCommand={editingCommand ?? undefined}
+                    onSaveCommand={handleSaveCommand}
+                />
             )}
 
             <input
@@ -82,6 +116,8 @@ function CommandList({
                     command={command}
                     isFavorite={favoriteIds.includes(command.id)}
                     onToggleFavorite={onToggleFavorite}
+                    onEditCommand={handleEditCommand}
+                    onDeleteCommand={handleDeleteCommand}
                 />
             ))}
         </main>

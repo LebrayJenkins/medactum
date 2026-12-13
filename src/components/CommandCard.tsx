@@ -6,12 +6,16 @@ interface CommandCardProps {
     command: Command;
     isFavorite: boolean;
     onToggleFavorite: (commandId: string) => void;
+    onEditCommand: (command: Command) => void;
+    onDeleteCommand: (commandId: string) => void;
 }
 
 function CommandCard({
     command,
     isFavorite,
-    onToggleFavorite
+    onToggleFavorite,
+    onEditCommand,
+    onDeleteCommand
 }: CommandCardProps) {
 
     const [copied, setCopied] = useState(false)
@@ -27,6 +31,16 @@ function CommandCard({
 
         } catch (error) {
             console.error('Failed to copy command:', error)
+        }
+    }
+
+    function handleDelete() {
+        const confirmed = window.confirm(
+            `Är du säker på att du vill radera "${command.title}"?`
+        )
+
+        if (confirmed) {
+            onDeleteCommand(command.id)
         }
     }
 
@@ -49,15 +63,41 @@ function CommandCard({
 
             <p>{command.text}</p>
 
-            <button
-                type="button"
-                onClick={handleCopy}
-                className={copied ? 'copied' : ''}
-                disabled={copied}
-                aria-live="polite"
-            >
-                {copied ? 'Kopierat!' : 'Kopiera'}
-            </button>
+            <div className="command-card-actions">
+
+                <button
+                    type="button"
+                    onClick={handleCopy}
+                    className={copied ? 'copied' : ''}
+                    disabled={copied}
+                    aria-live="polite"
+                >
+                    {copied ? 'Kopierat!' : 'Kopiera'}
+                </button>
+
+                <div className="command-card-management">
+
+                    <button
+                        type="button"
+                        className="edit-button"
+                        onClick={() => onEditCommand(command)}
+                        aria-label={`Redigera ${command.title}`}
+                    >
+                        Redigera
+                    </button>
+
+                    <button
+                        type="button"
+                        className="delete-button"
+                        onClick={handleDelete}
+                        aria-label={`Radera ${command.title}`}
+                    >
+                        Radera
+                    </button>
+
+                </div>
+
+            </div>
 
         </article>
     )
