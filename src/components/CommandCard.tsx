@@ -20,6 +20,9 @@ function CommandCard({
 
     const [copied, setCopied] = useState(false)
 
+    const hasTitle = command.title.trim().length > 0
+    const commandLabel = hasTitle ? command.title : command.text
+
     async function handleCopy() {
         try {
             await copyToClipboard(command.text)
@@ -36,7 +39,7 @@ function CommandCard({
 
     function handleDelete() {
         const confirmed = window.confirm(
-            `Är du säker på att du vill radera "${command.title}"?`
+            `Är du säker på att du vill radera "${commandLabel}"?`
         )
 
         if (confirmed) {
@@ -48,20 +51,22 @@ function CommandCard({
         <article className="command-card">
 
             <div className="command-card-header">
-                <h3>{command.title}</h3>
+                <h3>{commandLabel}</h3>
 
                 <button
                     type="button"
                     className={`favorite-button ${isFavorite ? 'is-favorite' : ''}`}
                     onClick={() => onToggleFavorite(command.id)}
-                    aria-label={`Favoritmarkera ${command.title}`}
+                    aria-label={`Favoritmarkera ${commandLabel}`}
                     aria-pressed={isFavorite}
                 >
                     {isFavorite ? '★' : '☆'}
                 </button>
             </div>
 
-            <p>{command.text}</p>
+            {hasTitle && (
+                <p>{command.text}</p>
+            )}
 
             <div className="command-card-actions">
 
@@ -81,7 +86,7 @@ function CommandCard({
                         type="button"
                         className="edit-button"
                         onClick={() => onEditCommand(command)}
-                        aria-label={`Redigera ${command.title}`}
+                        aria-label={`Redigera ${commandLabel}`}
                     >
                         Redigera
                     </button>
@@ -90,7 +95,7 @@ function CommandCard({
                         type="button"
                         className="delete-button"
                         onClick={handleDelete}
-                        aria-label={`Radera ${command.title}`}
+                        aria-label={`Radera ${commandLabel}`}
                     >
                         Radera
                     </button>

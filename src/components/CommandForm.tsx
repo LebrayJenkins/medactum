@@ -8,13 +8,21 @@ interface CommandFormProps {
     initialCommand?: Command;
 }
 
+function removeCommandPrefix(text: string): string {
+    return text.trim()
+        .replace(/^(?:\/me(?:\s+|$))+/i, "")
+        .trim()
+}
+
 function CommandForm({
     onSaveCommand,
     initialCommand
 }: CommandFormProps) {
 
     const [title, setTitle] = useState(initialCommand?.title ?? "")
-    const [text, setText] = useState(initialCommand?.text ?? "")
+    const [text, setText] = useState(
+        removeCommandPrefix(initialCommand?.text ?? "")
+    )
     const [category, setCategory] = useState(initialCommand?.category ?? "Ambulans")
     const [error, setError] = useState("")
 
@@ -30,22 +38,17 @@ function CommandForm({
         event.preventDefault()
 
         const trimmedTitle = title.trim()
-        const trimmedText = text.trim()
+        const trimmedText = removeCommandPrefix(text)
 
-        if (!trimmedTitle || !trimmedText) {
-            setError("Alla fält måste fyllas i.")
-            return
-        }
-
-        if (!trimmedText.startsWith("/me ")) {
-            setError("Kommandot måste börja med /me följt av ett mellanslag.")
+        if (!trimmedText) {
+            setError("Du måste ange ett kommando.")
             return
         }
 
         const savedCommand: Command = {
             id: initialCommand?.id ?? crypto.randomUUID(),
             title: trimmedTitle,
-            text: trimmedText,
+            text: `/me ${trimmedText}`,
             category: category
         }
 
@@ -65,15 +68,16 @@ function CommandForm({
             </h2>
 
             <div className="form-group">
-                <label htmlFor="command-title">Rubrik</label>
+                <label htmlFor="command-title">
+                    Rubrik (frivillig)
+                </label>
 
                 <input
                     id="command-title"
                     type="text"
-                    placeholder="Ange en rubrik"
+                    placeholder="Ange en rubrik om du vill"
                     value={title}
                     onChange={(event) => setTitle(event.target.value)}
-                    required
                 />
             </div>
 
@@ -95,11 +99,13 @@ function CommandForm({
             </div>
 
             <div className="form-group">
-                <label htmlFor="command-text">Kommando</label>
+                <label htmlFor="command-text">
+                    Kommando (/me läggs till automatiskt)
+                </label>
 
                 <textarea
                     id="command-text"
-                    placeholder="/me ..."
+                    placeholder="Exempel: kontrollerar patientens puls"
                     value={text}
                     onChange={(event) => setText(event.target.value)}
                     rows={4}

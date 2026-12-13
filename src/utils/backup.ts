@@ -58,7 +58,6 @@ function isValidCommand(value: unknown): value is Command {
         typeof value.id === "string" &&
         value.id.trim().length > 0 &&
         typeof value.title === "string" &&
-        value.title.trim().length > 0 &&
         typeof value.text === "string" &&
         value.text.trim().startsWith("/me ") &&
         typeof value.category === "string" &&
