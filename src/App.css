@@ -228,3 +228,137 @@
 .command-card .favorite-button.is-favorite {
     color: #e3b341;
 }
+
+/* Command list header */
+
+.command-list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.command-list-header h2 {
+    margin: 0;
+}
+
+/* Add command button */
+
+.add-command-button {
+    padding: 10px 16px;
+    background-color: transparent;
+    color: var(--primary);
+    border: 1px solid var(--primary);
+    border-radius: 6px;
+    transition: background-color 0.2s;
+}
+
+.add-command-button:hover {
+    background-color: #58a6ff15;
+}
+
+/* Command form */
+
+.command-form {
+    padding: 24px;
+    margin-bottom: 24px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.command-form h2 {
+    margin: 0 0 24px;
+    font-size: 20px;
+}
+
+/* Form groups */
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.command-form input,
+.command-form select,
+.command-form textarea {
+    width: 100%;
+    padding: 12px 14px;
+    margin: 0;
+    font: inherit;
+    background-color: var(--background);
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+
+.command-form textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.command-form input::placeholder,
+.command-form textarea::placeholder {
+    color: var(--text-secondary);
+}
+
+/* Submit button */
+
+.command-form button[type="submit"] {
+    padding: 12px 20px;
+    background-color: var(--primary);
+    color: var(--background);
+    border: 1px solid var(--primary);
+    border-radius: 6px;
+    font-weight: 600;
+    transition: background-color 0.2s;
+}
+
+.command-form button[type="submit"]:hover {
+    background-color: #79b8ff;
+}
+
+/* Form validation */
+
+.form-error {
+    padding: 12px;
+    margin: 0 0 20px;
+    color: #ff7b72;
+    background-color: #ff7b7210;
+    border: 1px solid #ff7b72;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+/* Keyboard accessibility */
+
+.add-command-button:focus-visible,
+.command-form input:focus-visible,
+.command-form select:focus-visible,
+.command-form textarea:focus-visible,
+.command-form button:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+/* Responsive command form */
+
+@media (max-width: 700px) {
+    .command-form {
+        padding: 16px;
+    }
+
+    .command-form button[type="submit"] {
+        width: 100%;
+    }
+}

@@ -2,12 +2,15 @@ import { useState } from 'react'
 import Header from './components/Header'
 import Sidebar from './components/Sidebar'
 import CommandList from './components/CommandList'
+import { commands } from './data/commands'
+import type { Command } from './types/command'
 import './App.css'
 
 function App() {
 
     const [selectedCategory, setSelectedCategory] = useState("Alla kommandon")
     const [favoriteIds, setFavoriteIds] = useState<string[]>([])
+    const [commandList, setCommandList] = useState<Command[]>(commands)
 
     function toggleFavorite(commandId: string) {
         setFavoriteIds((previousIds) => {
@@ -17,6 +20,13 @@ function App() {
 
             return [...previousIds, commandId]
         })
+    }
+
+    function addCommand(newCommand: Command) {
+        setCommandList((previousCommands) => [
+            ...previousCommands,
+            newCommand
+        ])
     }
 
     return (
@@ -30,9 +40,11 @@ function App() {
                 />
 
                 <CommandList
+                    commands={commandList}
                     selectedCategory={selectedCategory}
                     favoriteIds={favoriteIds}
                     onToggleFavorite={toggleFavorite}
+                    onAddCommand={addCommand}
                 />
             </div>
         </div>

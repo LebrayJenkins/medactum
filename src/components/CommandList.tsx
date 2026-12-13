@@ -1,20 +1,26 @@
 import { useState } from 'react'
-import { commands } from '../data/commands'
+import type { Command } from '../types/command'
 import CommandCard from './CommandCard'
+import CommandForm from './CommandForm'
 
 interface CommandListProps {
+    commands: Command[];
     selectedCategory: string;
     favoriteIds: string[];
     onToggleFavorite: (commandId: string) => void;
+    onAddCommand: (command: Command) => void;
 }
 
 function CommandList({
+    commands,
     selectedCategory,
     favoriteIds,
-    onToggleFavorite
+    onToggleFavorite,
+    onAddCommand
 }: CommandListProps) {
 
     const [searchQuery, setSearchQuery] = useState("")
+    const [showForm, setShowForm] = useState(false)
 
     const filteredCommands = commands.filter((command) => {
 
@@ -31,9 +37,30 @@ function CommandList({
         return matchesCategory && matchesSearch
     })
 
+    function handleAddCommand(command: Command) {
+        onAddCommand(command)
+        setShowForm(false)
+    }
+
     return (
         <main className="command-list">
-            <h2>{selectedCategory}</h2>
+
+            <div className="command-list-header">
+                <h2>{selectedCategory}</h2>
+
+                <button
+                    type="button"
+                    className="add-command-button"
+                    onClick={() => setShowForm((previous) => !previous)}
+                    aria-expanded={showForm}
+                >
+                    {showForm ? 'Avbryt' : '+ Lägg till kommando'}
+                </button>
+            </div>
+
+            {showForm && (
+                <CommandForm onAddCommand={handleAddCommand} />
+            )}
 
             <input
                 type="search"
