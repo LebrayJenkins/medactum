@@ -97,6 +97,8 @@ function CommandList({
             )}
 
             <input
+                id="command-search"
+                name="command-search"
                 type="search"
                 placeholder="Sök efter kommando..."
                 aria-label="Sök efter kommando"
