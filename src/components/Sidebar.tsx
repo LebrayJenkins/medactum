@@ -1,14 +1,20 @@
 import { categories } from '../data/categories'
+import './Sidebar.css'
 
 interface SidebarProps {
     selectedCategory: string;
     onCategoryChange: (category: string) => void;
 }
 
-function Sidebar({ selectedCategory, onCategoryChange }: SidebarProps) {
+function Sidebar({
+    selectedCategory,
+    onCategoryChange
+}: SidebarProps) {
+
     return (
         <aside className="sidebar">
             <nav aria-label="Kommandokategorier">
+
                 <h2>Kategorier</h2>
 
                 <ul>
@@ -25,6 +31,7 @@ function Sidebar({ selectedCategory, onCategoryChange }: SidebarProps) {
                         </li>
                     ))}
                 </ul>
+
             </nav>
         </aside>
     )

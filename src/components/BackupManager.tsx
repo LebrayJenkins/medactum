@@ -3,6 +3,7 @@ import type { ChangeEvent } from 'react'
 import type { Command } from '../types/command'
 import type { Backup } from '../types/backup'
 import { exportBackup, importBackup } from '../utils/backup'
+import './BackupManager.css'
 
 interface BackupManagerProps {
     commands: Command[];

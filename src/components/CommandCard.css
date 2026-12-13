@@ -1,0 +1,126 @@
+/* Command card */
+
+.command-card {
+    padding: 14px 16px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.command-card p {
+    margin: 0 0 10px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+/* Command card header */
+
+.command-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.command-card-header h3 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+/* Buttons */
+
+.command-card button {
+    padding: 7px 12px;
+    background-color: transparent;
+    color: var(--primary);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    transition: background-color 0.2s;
+    font-size: 13px;
+}
+
+.command-card button:hover {
+    background-color: var(--background);
+    border-color: var(--primary);
+}
+
+.command-card button:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+/* Copy confirmation */
+
+.command-card button.copied {
+    color: #3fb950;
+    border-color: #3fb950;
+    background-color: #3fb95015;
+    cursor: default;
+}
+
+/* Favorite button */
+
+.command-card .favorite-button {
+    padding: 4px 8px;
+    font-size: 22px;
+    line-height: 1;
+    color: var(--text-secondary);
+    background-color: transparent;
+    border: 1px solid transparent;
+    flex-shrink: 0;
+}
+
+.command-card .favorite-button:hover {
+    color: #e3b341;
+    background-color: transparent;
+    border-color: transparent;
+}
+
+.command-card .favorite-button.is-favorite {
+    color: #e3b341;
+}
+
+/* Command card actions */
+
+.command-card-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.command-card-management {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+/* Edit button */
+
+.command-card .edit-button {
+    color: var(--text-secondary);
+}
+
+.command-card .edit-button:hover {
+    color: var(--primary);
+    border-color: var(--primary);
+}
+
+/* Delete button */
+
+.command-card .delete-button {
+    color: #ff7b72;
+}
+
+.command-card .delete-button:hover {
+    background-color: #ff7b7210;
+    border-color: #ff7b72;
+}

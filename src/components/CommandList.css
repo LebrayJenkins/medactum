@@ -1,0 +1,70 @@
+.command-list {
+    padding: 32px;
+}
+
+/* List header */
+
+.command-list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.command-list-header h2 {
+    margin: 0;
+    font-size: 24px;
+}
+
+/* Search field */
+
+#command-search {
+    width: 100%;
+    padding: 14px 16px;
+    margin-bottom: 24px;
+    background-color: var(--surface);
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+#command-search::placeholder {
+    color: var(--text-secondary);
+}
+
+#command-search:focus {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+/* Add command button */
+
+.add-command-button {
+    padding: 10px 16px;
+    background-color: transparent;
+    color: var(--primary);
+    border: 1px solid var(--primary);
+    border-radius: 6px;
+    transition: background-color 0.2s;
+}
+
+.add-command-button:hover {
+    background-color: #58a6ff15;
+}
+
+.add-command-button:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+/* Empty category message */
+
+.empty-message {
+    color: var(--text-secondary);
+    padding: 24px;
+    text-align: center;
+    border: 1px dashed var(--border);
+    border-radius: 8px;
+}

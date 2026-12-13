@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { Command } from '../types/command'
 import { copyToClipboard } from '../utils/clipboard'
+import './CommandCard.css'
 
 interface CommandCardProps {
     command: Command;

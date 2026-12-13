@@ -2,6 +2,7 @@ import { useState } from 'react'
 import type { FormEvent } from 'react'
 import type { Command } from '../types/command'
 import { categories } from '../data/categories'
+import './CommandForm.css'
 
 interface CommandFormProps {
     onSaveCommand: (command: Command) => void;

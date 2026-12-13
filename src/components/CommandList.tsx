@@ -2,6 +2,7 @@ import { useState } from 'react'
 import type { Command } from '../types/command'
 import CommandCard from './CommandCard'
 import CommandForm from './CommandForm'
+import './CommandList.css'
 
 interface CommandListProps {
     commands: Command[];
