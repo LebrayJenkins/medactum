@@ -1,16 +1,31 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import Header from './components/Header'
 import Sidebar from './components/Sidebar'
 import CommandList from './components/CommandList'
 import { commands } from './data/commands'
 import type { Command } from './types/command'
+import { loadFromStorage, saveToStorage } from './utils/storage'
 import './App.css'
 
 function App() {
 
     const [selectedCategory, setSelectedCategory] = useState("Alla kommandon")
-    const [favoriteIds, setFavoriteIds] = useState<string[]>([])
-    const [commandList, setCommandList] = useState<Command[]>(commands)
+
+    const [favoriteIds, setFavoriteIds] = useState<string[]>(() =>
+        loadFromStorage("medcommands-favorites", [])
+    )
+
+    const [commandList, setCommandList] = useState<Command[]>(() =>
+        loadFromStorage("medcommands-commands", commands)
+    )
+
+    useEffect(() => {
+        saveToStorage("medcommands-favorites", favoriteIds)
+    }, [favoriteIds])
+
+    useEffect(() => {
+        saveToStorage("medcommands-commands", commandList)
+    }, [commandList])
 
     function toggleFavorite(commandId: string) {
         setFavoriteIds((previousIds) => {
