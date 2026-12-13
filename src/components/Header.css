@@ -1,4 +1,9 @@
 .app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
     padding: 24px 32px;
     background-color: var(--surface);
     border-bottom: 1px solid var(--border);
@@ -14,4 +19,65 @@
     margin: 8px 0 0;
     color: var(--text-secondary);
     font-size: 14px;
+}
+
+/* RP mode button */
+
+.rp-mode-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 10px 16px;
+    background-color: transparent;
+    color: var(--text-secondary);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: background-color 0.2s, color 0.2s,
+        border-color 0.2s;
+}
+
+.rp-mode-button:hover {
+    color: var(--primary);
+    border-color: var(--primary);
+}
+
+.rp-mode-button:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+.rp-mode-button.active {
+    color: #3fb950;
+    border-color: #3fb950;
+    background-color: #3fb95015;
+}
+
+/* Mode indicator */
+
+.rp-mode-indicator {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background-color: var(--text-secondary);
+}
+
+.rp-mode-button.active .rp-mode-indicator {
+    background-color: #3fb950;
+}
+
+/* Responsive header */
+
+@media (max-width: 700px) {
+    .app-header {
+        padding: 20px;
+        gap: 16px;
+    }
+
+    .rp-mode-button {
+        width: 100%;
+    }
 }

@@ -8,6 +8,9 @@ interface CommandListProps {
     commands: Command[];
     selectedCategory: string;
     favoriteIds: string[];
+    isRpMode: boolean;
+    searchQuery: string;
+    onSearchChange: (query: string) => void;
     onToggleFavorite: (commandId: string) => void;
     onAddCommand: (command: Command) => void;
     onUpdateCommand: (command: Command) => void;
@@ -18,15 +21,21 @@ function CommandList({
     commands,
     selectedCategory,
     favoriteIds,
+    isRpMode,
+    searchQuery,
+    onSearchChange,
     onToggleFavorite,
     onAddCommand,
     onUpdateCommand,
     onDeleteCommand
 }: CommandListProps) {
 
-    const [searchQuery, setSearchQuery] = useState("")
     const [showForm, setShowForm] = useState(false)
-    const [editingCommand, setEditingCommand] = useState<Command | null>(null)
+
+    const [editingCommand, setEditingCommand] =
+        useState<Command | null>(null)
+
+    const normalizedQuery = searchQuery.toLowerCase().trim()
 
     const filteredCommands = commands.filter((command) => {
 
@@ -37,13 +46,14 @@ function CommandList({
                 : command.category === selectedCategory)
 
         const matchesSearch =
-            command.title.toLowerCase().includes(searchQuery.toLowerCase().trim()) ||
-            command.text.toLowerCase().includes(searchQuery.toLowerCase().trim())
+            command.title.toLowerCase().includes(normalizedQuery) ||
+            command.text.toLowerCase().includes(normalizedQuery)
 
         return matchesCategory && matchesSearch
     })
 
     function handleSaveCommand(command: Command) {
+
         if (editingCommand) {
             onUpdateCommand(command)
         } else {
@@ -60,6 +70,7 @@ function CommandList({
     }
 
     function handleDeleteCommand(commandId: string) {
+
         onDeleteCommand(commandId)
 
         if (editingCommand?.id === commandId) {
@@ -69,6 +80,7 @@ function CommandList({
     }
 
     function handleToggleForm() {
+
         setEditingCommand(null)
         setShowForm((previous) => !previous)
     }
@@ -77,19 +89,25 @@ function CommandList({
         <main className="command-list">
 
             <div className="command-list-header">
+
                 <h2>{selectedCategory}</h2>
 
-                <button
-                    type="button"
-                    className="add-command-button"
-                    onClick={handleToggleForm}
-                    aria-expanded={showForm}
-                >
-                    {showForm ? 'Avbryt' : '+ Lägg till kommando'}
-                </button>
+                {!isRpMode && (
+                    <button
+                        type="button"
+                        className="add-command-button"
+                        onClick={handleToggleForm}
+                        aria-expanded={showForm}
+                    >
+                        {showForm
+                            ? 'Avbryt'
+                            : '+ Lägg till kommando'}
+                    </button>
+                )}
+
             </div>
 
-            {showForm && (
+            {!isRpMode && showForm && (
                 <CommandForm
                     key={editingCommand?.id ?? "new"}
                     initialCommand={editingCommand ?? undefined}
@@ -104,7 +122,9 @@ function CommandList({
                 placeholder="Sök efter kommando..."
                 aria-label="Sök efter kommando"
                 value={searchQuery}
-                onChange={(event) => setSearchQuery(event.target.value)}
+                onChange={(event) =>
+                    onSearchChange(event.target.value)
+                }
             />
 
             {filteredCommands.length === 0 && (
@@ -118,11 +138,13 @@ function CommandList({
                     key={command.id}
                     command={command}
                     isFavorite={favoriteIds.includes(command.id)}
+                    isRpMode={isRpMode}
                     onToggleFavorite={onToggleFavorite}
                     onEditCommand={handleEditCommand}
                     onDeleteCommand={handleDeleteCommand}
                 />
             ))}
+
         </main>
     )
 }

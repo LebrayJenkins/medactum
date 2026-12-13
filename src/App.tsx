@@ -13,6 +13,11 @@ function App() {
 
     const [selectedCategory, setSelectedCategory] = useState("Alla kommandon")
     const [libraryVersion, setLibraryVersion] = useState(0)
+    const [searchQuery, setSearchQuery] = useState("")
+
+    const [isRpMode, setIsRpMode] = useState<boolean>(() =>
+    loadFromStorage<boolean>("medcommands-rp-mode", false) === true
+)
 
     const [favoriteIds, setFavoriteIds] = useState<string[]>(() =>
         loadFromStorage("medcommands-favorites", [])
@@ -30,8 +35,18 @@ function App() {
         saveToStorage("medcommands-commands", commandList)
     }, [commandList])
 
+    useEffect(() => {
+        saveToStorage("medcommands-rp-mode", isRpMode)
+    }, [isRpMode])
+
+    function toggleRpMode() {
+        setIsRpMode((previous) => !previous)
+    }
+
     function toggleFavorite(commandId: string) {
+
         setFavoriteIds((previousIds) => {
+
             if (previousIds.includes(commandId)) {
                 return previousIds.filter((id) => id !== commandId)
             }
@@ -41,6 +56,7 @@ function App() {
     }
 
     function addCommand(newCommand: Command) {
+
         setCommandList((previousCommands) => [
             ...previousCommands,
             newCommand
@@ -48,6 +64,7 @@ function App() {
     }
 
     function updateCommand(updatedCommand: Command) {
+
         setCommandList((previousCommands) =>
             previousCommands.map((command) =>
                 command.id === updatedCommand.id
@@ -58,6 +75,7 @@ function App() {
     }
 
     function deleteCommand(commandId: string) {
+
         setCommandList((previousCommands) =>
             previousCommands.filter((command) =>
                 command.id !== commandId
@@ -70,36 +88,49 @@ function App() {
     }
 
     function handleImportBackup(backup: Backup) {
+
         setCommandList(backup.commands)
         setFavoriteIds(backup.favoriteIds)
         setSelectedCategory("Alla kommandon")
+        setSearchQuery("")
         setLibraryVersion((previous) => previous + 1)
     }
 
     return (
         <div className="app">
-            <Header />
+
+            <Header
+                isRpMode={isRpMode}
+                onToggleRpMode={toggleRpMode}
+            />
 
             <div className="app-layout">
 
                 <div className="sidebar-container">
+
                     <Sidebar
                         selectedCategory={selectedCategory}
                         onCategoryChange={setSelectedCategory}
                     />
 
-                    <BackupManager
-                        commands={commandList}
-                        favoriteIds={favoriteIds}
-                        onImportBackup={handleImportBackup}
-                    />
+                    {!isRpMode && (
+                        <BackupManager
+                            commands={commandList}
+                            favoriteIds={favoriteIds}
+                            onImportBackup={handleImportBackup}
+                        />
+                    )}
+
                 </div>
 
                 <CommandList
-                    key={libraryVersion}
+                    key={`${libraryVersion}-${isRpMode}`}
                     commands={commandList}
                     selectedCategory={selectedCategory}
                     favoriteIds={favoriteIds}
+                    isRpMode={isRpMode}
+                    searchQuery={searchQuery}
+                    onSearchChange={setSearchQuery}
                     onToggleFavorite={toggleFavorite}
                     onAddCommand={addCommand}
                     onUpdateCommand={updateCommand}
@@ -107,6 +138,7 @@ function App() {
                 />
 
             </div>
+
         </div>
     )
 }
