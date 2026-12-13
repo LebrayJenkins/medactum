@@ -400,3 +400,108 @@
     background-color: #ff7b7210;
     border-color: #ff7b72;
 }
+
+/* Sidebar container */
+
+.sidebar-container {
+    background-color: var(--surface);
+    border-right: 1px solid var(--border);
+}
+
+.sidebar-container .sidebar {
+    border-right: none;
+}
+
+/* Backup manager */
+
+.backup-manager {
+    padding: 24px;
+    border-top: 1px solid var(--border);
+}
+
+.backup-manager h2 {
+    margin: 0 0 12px;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-secondary);
+}
+
+.backup-description {
+    margin: 0 0 16px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--text-secondary);
+}
+
+/* Backup actions */
+
+.backup-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.backup-button {
+    width: 100%;
+    padding: 12px;
+    font-size: 13px;
+    text-align: left;
+    background-color: transparent;
+    color: var(--primary);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.backup-button:hover:not(:disabled) {
+    background-color: #58a6ff15;
+    border-color: var(--primary);
+}
+
+.backup-button:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+.backup-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Backup feedback */
+
+.backup-success,
+.backup-error {
+    padding: 12px;
+    margin: 16px 0 0;
+    font-size: 13px;
+    line-height: 1.5;
+    border-radius: 6px;
+    overflow-wrap: anywhere;
+}
+
+.backup-success {
+    color: #3fb950;
+    background-color: #3fb95015;
+    border: 1px solid #3fb950;
+}
+
+.backup-error {
+    color: #ff7b72;
+    background-color: #ff7b7210;
+    border: 1px solid #ff7b72;
+}
+
+/* Responsive backup manager */
+
+@media (max-width: 700px) {
+    .sidebar-container {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .sidebar-container .sidebar {
+        border-bottom: none;
+    }
+}

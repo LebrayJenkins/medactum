@@ -2,14 +2,17 @@ import { useState, useEffect } from 'react'
 import Header from './components/Header'
 import Sidebar from './components/Sidebar'
 import CommandList from './components/CommandList'
+import BackupManager from './components/BackupManager'
 import { commands } from './data/commands'
 import type { Command } from './types/command'
+import type { Backup } from './types/backup'
 import { loadFromStorage, saveToStorage } from './utils/storage'
 import './App.css'
 
 function App() {
 
     const [selectedCategory, setSelectedCategory] = useState("Alla kommandon")
+    const [libraryVersion, setLibraryVersion] = useState(0)
 
     const [favoriteIds, setFavoriteIds] = useState<string[]>(() =>
         loadFromStorage("medcommands-favorites", [])
@@ -66,17 +69,34 @@ function App() {
         )
     }
 
+    function handleImportBackup(backup: Backup) {
+        setCommandList(backup.commands)
+        setFavoriteIds(backup.favoriteIds)
+        setSelectedCategory("Alla kommandon")
+        setLibraryVersion((previous) => previous + 1)
+    }
+
     return (
         <div className="app">
             <Header />
 
             <div className="app-layout">
-                <Sidebar
-                    selectedCategory={selectedCategory}
-                    onCategoryChange={setSelectedCategory}
-                />
+
+                <div className="sidebar-container">
+                    <Sidebar
+                        selectedCategory={selectedCategory}
+                        onCategoryChange={setSelectedCategory}
+                    />
+
+                    <BackupManager
+                        commands={commandList}
+                        favoriteIds={favoriteIds}
+                        onImportBackup={handleImportBackup}
+                    />
+                </div>
 
                 <CommandList
+                    key={libraryVersion}
                     commands={commandList}
                     selectedCategory={selectedCategory}
                     favoriteIds={favoriteIds}
@@ -85,6 +105,7 @@ function App() {
                     onUpdateCommand={updateCommand}
                     onDeleteCommand={deleteCommand}
                 />
+
             </div>
         </div>
     )
