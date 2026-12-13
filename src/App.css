@@ -166,3 +166,12 @@
     outline: 2px solid var(--primary);
     outline-offset: 2px;
 }
+
+/* Copy confirmation */
+
+.command-card button.copied {
+    color: #3fb950;
+    border-color: #3fb950;
+    background-color: #3fb95015;
+    cursor: default;
+}

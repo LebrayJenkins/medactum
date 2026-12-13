@@ -1,21 +1,25 @@
+import { commands } from '../data/commands'
+import CommandCard from './CommandCard'
+
 function CommandList() {
-  return (
-    <main className="command-list">
-      <h2>Alla kommandon</h2>
+    return (
+        <main className="command-list">
+            <h2>Alla kommandon</h2>
 
-      <input
-        type="search"
-        placeholder="Sök efter kommando..."
-        aria-label="Sök efter kommando"
-      />
+            <input
+                type="search"
+                placeholder="Sök efter kommando..."
+                aria-label="Sök efter kommando"
+            />
 
-      <article className="command-card">
-        <h3>Kontrollera puls</h3>
-        <p>/me kontrollerar patientens puls</p>
-        <button type="button">Kopiera</button>
-      </article>
-    </main>
-  )
+            {commands.map((command) => (
+                <CommandCard
+                    key={command.id}
+                    command={command}
+                />
+            ))}
+        </main>
+    )
 }
 
 export default CommandList
