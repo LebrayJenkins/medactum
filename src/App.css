@@ -175,3 +175,21 @@
     background-color: #3fb95015;
     cursor: default;
 }
+
+/* Active category */
+
+.sidebar button.active {
+    background-color: #58a6ff15;
+    color: var(--primary);
+    border-color: var(--primary);
+}
+
+/* Empty category message */
+
+.empty-message {
+    color: var(--text-secondary);
+    padding: 24px;
+    text-align: center;
+    border: 1px dashed var(--border);
+    border-radius: 8px;
+}
