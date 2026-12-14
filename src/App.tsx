@@ -1,5 +1,7 @@
 import { useState, useEffect } from 'react'
 import Header from './components/Header'
+import MainNavigation from './components/MainNavigation'
+import type { Section } from './components/MainNavigation'
 import Sidebar from './components/Sidebar'
 import CommandList from './components/CommandList'
 import BackupManager from './components/BackupManager'
@@ -11,13 +13,19 @@ import './App.css'
 
 function App() {
 
-    const [selectedCategory, setSelectedCategory] = useState("Alla kommandon")
+    const [activeSection, setActiveSection] =
+        useState<Section>("commands")
+
+    const [selectedCategory, setSelectedCategory] =
+        useState("Alla kommandon")
+
     const [libraryVersion, setLibraryVersion] = useState(0)
+
     const [searchQuery, setSearchQuery] = useState("")
 
     const [isRpMode, setIsRpMode] = useState<boolean>(() =>
-    loadFromStorage<boolean>("medcommands-rp-mode", false) === true
-)
+        loadFromStorage<boolean>("medcommands-rp-mode", false) === true
+    )
 
     const [favoriteIds, setFavoriteIds] = useState<string[]>(() =>
         loadFromStorage("medcommands-favorites", [])
@@ -48,7 +56,9 @@ function App() {
         setFavoriteIds((previousIds) => {
 
             if (previousIds.includes(commandId)) {
-                return previousIds.filter((id) => id !== commandId)
+                return previousIds.filter(
+                    (id) => id !== commandId
+                )
             }
 
             return [...previousIds, commandId]
@@ -104,40 +114,100 @@ function App() {
                 onToggleRpMode={toggleRpMode}
             />
 
-            <div className="app-layout">
+            <MainNavigation
+                activeSection={activeSection}
+                onSectionChange={setActiveSection}
+            />
 
-                <div className="sidebar-container">
+            {activeSection === "commands" && (
 
-                    <Sidebar
-                        selectedCategory={selectedCategory}
-                        onCategoryChange={setSelectedCategory}
-                    />
+                <div className="app-layout">
 
-                    {!isRpMode && (
-                        <BackupManager
-                            commands={commandList}
-                            favoriteIds={favoriteIds}
-                            onImportBackup={handleImportBackup}
+                    <div className="sidebar-container">
+
+                        <Sidebar
+                            selectedCategory={selectedCategory}
+                            onCategoryChange={setSelectedCategory}
                         />
-                    )}
+
+                        {!isRpMode && (
+                            <BackupManager
+                                commands={commandList}
+                                favoriteIds={favoriteIds}
+                                onImportBackup={handleImportBackup}
+                            />
+                        )}
+
+                    </div>
+
+                    <CommandList
+                        key={`${libraryVersion}-${isRpMode}`}
+                        commands={commandList}
+                        selectedCategory={selectedCategory}
+                        favoriteIds={favoriteIds}
+                        isRpMode={isRpMode}
+                        searchQuery={searchQuery}
+                        onSearchChange={setSearchQuery}
+                        onToggleFavorite={toggleFavorite}
+                        onAddCommand={addCommand}
+                        onUpdateCommand={updateCommand}
+                        onDeleteCommand={deleteCommand}
+                    />
 
                 </div>
 
-                <CommandList
-                    key={`${libraryVersion}-${isRpMode}`}
-                    commands={commandList}
-                    selectedCategory={selectedCategory}
-                    favoriteIds={favoriteIds}
-                    isRpMode={isRpMode}
-                    searchQuery={searchQuery}
-                    onSearchChange={setSearchQuery}
-                    onToggleFavorite={toggleFavorite}
-                    onAddCommand={addCommand}
-                    onUpdateCommand={updateCommand}
-                    onDeleteCommand={deleteCommand}
-                />
+            )}
 
-            </div>
+            {activeSection === "medications" && (
+
+                <main className="section-placeholder">
+
+                    <h2>Läkemedel</h2>
+
+                    <p>
+                        Ett sökbart läkemedelsregister med information
+                        om läkemedel och deras effekter.
+                    </p>
+
+                    <span>Under utveckling</span>
+
+                </main>
+
+            )}
+
+            {activeSection === "follow-ups" && (
+
+                <main className="section-placeholder">
+
+                    <h2>Återbesök</h2>
+
+                    <p>
+                        Frågor, checklistor och kommandon
+                        för återbesök inom sjukvårdsrollspel.
+                    </p>
+
+                    <span>Under utveckling</span>
+
+                </main>
+
+            )}
+
+            {activeSection === "psychology" && (
+
+                <main className="section-placeholder">
+
+                    <h2>Psykologi</h2>
+
+                    <p>
+                        Kunskapsbank, samtalsteknik och
+                        samtalsunderlag för psykologiskt rollspel.
+                    </p>
+
+                    <span>Under utveckling</span>
+
+                </main>
+
+            )}
 
         </div>
     )

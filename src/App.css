@@ -1,4 +1,6 @@
 .app {
+    display: flex;
+    flex-direction: column;
     min-height: 100vh;
 }
 
@@ -7,7 +9,7 @@
 .app-layout {
     display: grid;
     grid-template-columns: 250px minmax(0, 1fr);
-    min-height: calc(100vh - 106px);
+    flex: 1;
 }
 
 /* Sidebar container */
@@ -17,15 +19,50 @@
     border-right: 1px solid var(--border);
 }
 
+/* Section placeholders */
+
+.section-placeholder {
+    flex: 1;
+    padding: 48px 32px;
+    text-align: center;
+}
+
+.section-placeholder h2 {
+    margin: 0 0 16px;
+    font-size: 24px;
+}
+
+.section-placeholder p {
+    margin: 0 auto 24px;
+    max-width: 500px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+.section-placeholder span {
+    display: inline-block;
+    padding: 8px 14px;
+    color: var(--text-secondary);
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 13px;
+}
+
 /* Responsive layout */
 
 @media (max-width: 700px) {
     .app-layout {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
+        align-content: start;
     }
 
     .sidebar-container {
         border-right: none;
         border-bottom: 1px solid var(--border);
+    }
+
+    .section-placeholder {
+        padding: 32px 20px;
     }
 }
