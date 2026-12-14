@@ -4,10 +4,9 @@ export const commandCategories: string[] = [
     "Olycksplatsen",
     "Ambulansen",
     "Operation",
-    "Akutmottagning",
+    "Mottagning",
     "Sårskador",
     "Frakturer"
-    
 ]
 
 export const categories: string[] = [
@@ -26,7 +25,8 @@ export function isValidCommandCategory(category: string): boolean {
     return (
         commandCategories.includes(category) ||
         legacyCategories.includes(category) ||
-        category === "Ambulans"
+        category === "Ambulans" ||
+        category === "Akutmottagning"
     )
 }
 
@@ -34,10 +34,21 @@ export function normalizeCommandCategories(
     commands: Command[]
 ): Command[] {
 
-    return commands.map((command) => ({
-        ...command,
-        category: command.category === "Ambulans"
-            ? "Ambulansen"
-            : command.category
-    }))
+    return commands.map((command) => {
+
+        let category = command.category
+
+        if (category === "Ambulans") {
+            category = "Ambulansen"
+        }
+
+        if (category === "Akutmottagning") {
+            category = "Mottagning"
+        }
+
+        return {
+            ...command,
+            category
+        }
+    })
 }

@@ -52,3 +52,30 @@
 .sidebar .legacy-category-heading {
     margin-top: 24px;
 }
+
+.sidebar .category-button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.category-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    padding: 3px 7px;
+    border-radius: 6px;
+    background-color: var(--border);
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
+}
+
+.sidebar .category-button.active .category-count {
+    background-color: rgba(88, 166, 255, 0.15);
+    color: var(--primary);
+}

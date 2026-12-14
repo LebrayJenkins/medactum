@@ -68,3 +68,48 @@
     border: 1px dashed var(--border);
     border-radius: 8px;
 }
+
+/* Inline editing */
+
+.inline-edit-container {
+    padding: 16px;
+    margin-bottom: 12px;
+    background-color: var(--surface);
+    border: 1px solid var(--primary);
+    border-radius: 8px;
+}
+
+/* Cancel editing button */
+
+.cancel-edit-button {
+    padding: 8px 14px;
+    background-color: transparent;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text-secondary);
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.cancel-edit-button:hover {
+    color: var(--text-primary);
+    border-color: var(--text-secondary);
+}
+
+.cancel-edit-button:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+}
+
+/* Responsive layout */
+
+@media (max-width: 700px) {
+    .inline-edit-container {
+        padding: 12px;
+    }
+
+    .cancel-edit-button {
+        width: 100%;
+        min-height: 44px;
+    }
+}

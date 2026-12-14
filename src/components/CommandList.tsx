@@ -32,8 +32,8 @@ function CommandList({
 
     const [showForm, setShowForm] = useState(false)
 
-    const [editingCommand, setEditingCommand] =
-        useState<Command | null>(null)
+    const [editingCommandId, setEditingCommandId] =
+        useState<string | null>(null)
 
     const normalizedQuery = searchQuery.toLowerCase().trim()
 
@@ -52,36 +52,41 @@ function CommandList({
         return matchesCategory && matchesSearch
     })
 
-    function handleSaveCommand(command: Command) {
+    function handleAddCommand(command: Command) {
 
-        if (editingCommand) {
-            onUpdateCommand(command)
-        } else {
-            onAddCommand(command)
-        }
-
-        setEditingCommand(null)
+        onAddCommand(command)
         setShowForm(false)
     }
 
+    function handleUpdateCommand(command: Command) {
+
+        onUpdateCommand(command)
+        setEditingCommandId(null)
+    }
+
     function handleEditCommand(command: Command) {
-        setEditingCommand(command)
-        setShowForm(true)
+
+        setShowForm(false)
+        setEditingCommandId(command.id)
+    }
+
+    function handleCancelEdit() {
+
+        setEditingCommandId(null)
     }
 
     function handleDeleteCommand(commandId: string) {
 
         onDeleteCommand(commandId)
 
-        if (editingCommand?.id === commandId) {
-            setEditingCommand(null)
-            setShowForm(false)
+        if (editingCommandId === commandId) {
+            setEditingCommandId(null)
         }
     }
 
     function handleToggleForm() {
 
-        setEditingCommand(null)
+        setEditingCommandId(null)
         setShowForm((previous) => !previous)
     }
 
@@ -109,9 +114,8 @@ function CommandList({
 
             {!isRpMode && showForm && (
                 <CommandForm
-                    key={editingCommand?.id ?? "new"}
-                    initialCommand={editingCommand ?? undefined}
-                    onSaveCommand={handleSaveCommand}
+                    key="new"
+                    onSaveCommand={handleAddCommand}
                 />
             )}
 
@@ -122,9 +126,10 @@ function CommandList({
                 placeholder="Sök efter kommando..."
                 aria-label="Sök efter kommando"
                 value={searchQuery}
-                onChange={(event) =>
+                onChange={(event) => {
+                    setEditingCommandId(null)
                     onSearchChange(event.target.value)
-                }
+                }}
             />
 
             {filteredCommands.length === 0 && (
@@ -133,17 +138,45 @@ function CommandList({
                 </p>
             )}
 
-            {filteredCommands.map((command) => (
-                <CommandCard
-                    key={command.id}
-                    command={command}
-                    isFavorite={favoriteIds.includes(command.id)}
-                    isRpMode={isRpMode}
-                    onToggleFavorite={onToggleFavorite}
-                    onEditCommand={handleEditCommand}
-                    onDeleteCommand={handleDeleteCommand}
-                />
-            ))}
+            {filteredCommands.map((command) => {
+
+                if (
+                    !isRpMode &&
+                    editingCommandId === command.id
+                ) {
+                    return (
+                        <div
+                            key={command.id}
+                            className="inline-edit-container"
+                        >
+                            <CommandForm
+                                initialCommand={command}
+                                onSaveCommand={handleUpdateCommand}
+                            />
+
+                            <button
+                                type="button"
+                                className="cancel-edit-button"
+                                onClick={handleCancelEdit}
+                            >
+                                Avbryt redigering
+                            </button>
+                        </div>
+                    )
+                }
+
+                return (
+                    <CommandCard
+                        key={command.id}
+                        command={command}
+                        isFavorite={favoriteIds.includes(command.id)}
+                        isRpMode={isRpMode}
+                        onToggleFavorite={onToggleFavorite}
+                        onEditCommand={handleEditCommand}
+                        onDeleteCommand={handleDeleteCommand}
+                    />
+                )
+            })}
 
         </main>
     )

@@ -161,9 +161,9 @@ function App() {
                         <Sidebar
                             selectedCategory={selectedCategory}
                             onCategoryChange={setSelectedCategory}
-                            visibleLegacyCategories={
-                                visibleLegacyCategories
-                            }
+                            visibleLegacyCategories={visibleLegacyCategories}
+                            commands={commandList}
+                            favoriteIds={favoriteIds}
                         />
 
                         {!isRpMode && (
