@@ -8,7 +8,7 @@ export function exportBackup(
 ): void {
 
     const backup: Backup = {
-        application: "MedCommands RP",
+        application: "MedActum",
         version: 1,
         exportedAt: new Date().toISOString(),
         commands: commands,
@@ -28,7 +28,7 @@ export function exportBackup(
     const date = new Date().toISOString().split("T")[0]
 
     link.href = url
-    link.download = `medcommands-backup-${date}.json`
+    link.download = `medactum-backup-${date}.json`
 
     document.body.appendChild(link)
     link.click()
@@ -74,7 +74,10 @@ function isValidBackup(value: unknown): value is Backup {
     }
 
     if (
-        value.application !== "MedCommands RP" ||
+        (
+            value.application !== "MedActum" &&
+            value.application !== "MedCommands RP"
+        ) ||
         value.version !== 1 ||
         typeof value.exportedAt !== "string" ||
         !Number.isFinite(Date.parse(value.exportedAt))
@@ -131,7 +134,7 @@ export async function importBackup(file: File): Promise<Backup> {
 
     if (!isValidBackup(data)) {
         throw new Error(
-            "Filen är inte en giltig säkerhetskopia för MedCommands RP."
+            "Filen är inte en giltig säkerhetskopia för MedActum."
         )
     }
 

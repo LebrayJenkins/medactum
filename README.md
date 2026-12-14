@@ -1,6 +1,6 @@
-# MedCommands RP
+# MedActum
 
-MedCommands RP is a web-based command library designed for
+MedActum is a web-based command library designed for
 medical roleplay in FiveM.
 
 The application provides quick access to reusable roleplay
@@ -78,13 +78,13 @@ src/
 Clone the repository:
 
 ```bash
-git clone https://github.com/LebrayJenkins/medcommands-rp.git
+git clone https://github.com/LebrayJenkins/medactum.git
 ```
 
 Navigate to the project directory:
 
 ```bash
-cd medcommands-rp
+cd medactum
 ```
 
 Install dependencies:
@@ -186,7 +186,7 @@ data persistence.
 
 ## Disclaimer
 
-MedCommands RP is intended exclusively for fictional
+MedActum is intended exclusively for fictional
 medical roleplay.
 
 The application does not provide medical advice and

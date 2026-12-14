@@ -15,9 +15,9 @@ function Header({
 
             <div className="header-brand">
 
-                <h1>MedCommands RP</h1>
+                <h1>MedActum</h1>
 
-                <p>Kommandobank för sjukvårdsrollspel</p>
+                <p>Your medical roleplay companion</p>
 
             </div>
 
