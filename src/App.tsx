@@ -5,14 +5,16 @@ import type { Section } from './components/MainNavigation'
 import Sidebar from './components/Sidebar'
 import CommandList from './components/CommandList'
 import BackupManager from './components/BackupManager'
-import { commands } from './data/commands'
-import {
-    legacyCategories,
-    normalizeCommandCategories
-} from './data/categories'
+import { legacyCategories } from './data/categories'
 import type { Command } from './types/command'
 import type { Backup } from './types/backup'
+import type { CommandLibrary } from './types/commandLibrary'
 import { loadFromStorage, saveToStorage } from './utils/storage'
+import {
+    loadCommandLibrary,
+    saveCommandLibrary,
+    restoreCommandLibrary
+} from './utils/commandLibrary'
 import './App.css'
 
 function App() {
@@ -35,14 +37,10 @@ function App() {
         loadFromStorage("medcommands-favorites", [])
     )
 
-    const [commandList, setCommandList] = useState<Command[]>(() =>
-        normalizeCommandCategories(
-            loadFromStorage<Command[]>(
-                "medcommands-commands",
-                commands
-            )
-        )
-    )
+    const [commandLibrary, setCommandLibrary] =
+        useState<CommandLibrary>(loadCommandLibrary)
+
+    const commandList = commandLibrary.commands
 
     const visibleLegacyCategories = legacyCategories.filter(
         (category) =>
@@ -57,8 +55,8 @@ function App() {
     }, [favoriteIds])
 
     useEffect(() => {
-        saveToStorage("medcommands-commands", commandList)
-    }, [commandList])
+        saveCommandLibrary(commandLibrary)
+    }, [commandLibrary])
 
     useEffect(() => {
         saveToStorage("medcommands-rp-mode", isRpMode)
@@ -73,6 +71,7 @@ function App() {
         setFavoriteIds((previousIds) => {
 
             if (previousIds.includes(commandId)) {
+
                 return previousIds.filter(
                     (id) => id !== commandId
                 )
@@ -84,40 +83,54 @@ function App() {
 
     function addCommand(newCommand: Command) {
 
-        setCommandList((previousCommands) => [
-            ...previousCommands,
-            newCommand
-        ])
+        setCommandLibrary((previousLibrary) => ({
+            ...previousLibrary,
+
+            commands: [
+                ...previousLibrary.commands,
+                newCommand
+            ]
+        }))
     }
 
     function updateCommand(updatedCommand: Command) {
 
-        setCommandList((previousCommands) =>
-            previousCommands.map((command) =>
-                command.id === updatedCommand.id
-                    ? updatedCommand
-                    : command
+        setCommandLibrary((previousLibrary) => ({
+            ...previousLibrary,
+
+            commands: previousLibrary.commands.map(
+                (command) =>
+                    command.id === updatedCommand.id
+                        ? updatedCommand
+                        : command
             )
-        )
+        }))
     }
 
     function deleteCommand(commandId: string) {
 
-        setCommandList((previousCommands) =>
-            previousCommands.filter((command) =>
-                command.id !== commandId
+        setCommandLibrary((previousLibrary) => ({
+            ...previousLibrary,
+
+            commands: previousLibrary.commands.filter(
+                (command) => command.id !== commandId
             )
-        )
+        }))
 
         setFavoriteIds((previousIds) =>
-            previousIds.filter((id) => id !== commandId)
+            previousIds.filter(
+                (id) => id !== commandId
+            )
         )
     }
 
     function handleImportBackup(backup: Backup) {
 
-        setCommandList(
-            normalizeCommandCategories(backup.commands)
+        setCommandLibrary((previousLibrary) =>
+            restoreCommandLibrary(
+                backup.commands,
+                previousLibrary
+            )
         )
 
         setFavoriteIds(backup.favoriteIds)
