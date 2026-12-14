@@ -4,15 +4,18 @@ import './Sidebar.css'
 interface SidebarProps {
     selectedCategory: string;
     onCategoryChange: (category: string) => void;
+    visibleLegacyCategories: string[];
 }
 
 function Sidebar({
     selectedCategory,
-    onCategoryChange
+    onCategoryChange,
+    visibleLegacyCategories
 }: SidebarProps) {
 
     return (
         <aside className="sidebar">
+
             <nav aria-label="Kommandokategorier">
 
                 <h2>Kategorier</h2>
@@ -22,9 +25,17 @@ function Sidebar({
                         <li key={category}>
                             <button
                                 type="button"
-                                onClick={() => onCategoryChange(category)}
-                                className={selectedCategory === category ? 'active' : ''}
-                                aria-pressed={selectedCategory === category}
+                                onClick={() =>
+                                    onCategoryChange(category)
+                                }
+                                className={
+                                    selectedCategory === category
+                                        ? 'active'
+                                        : ''
+                                }
+                                aria-pressed={
+                                    selectedCategory === category
+                                }
                             >
                                 {category}
                             </button>
@@ -32,7 +43,39 @@ function Sidebar({
                     ))}
                 </ul>
 
+                {visibleLegacyCategories.length > 0 && (
+                    <>
+                        <h2 className="legacy-category-heading">
+                            Tidigare kategorier
+                        </h2>
+
+                        <ul>
+                            {visibleLegacyCategories.map((category) => (
+                                <li key={category}>
+                                    <button
+                                        type="button"
+                                        onClick={() =>
+                                            onCategoryChange(category)
+                                        }
+                                        className={
+                                            selectedCategory === category
+                                                ? 'active'
+                                                : ''
+                                        }
+                                        aria-pressed={
+                                            selectedCategory === category
+                                        }
+                                    >
+                                        {category}
+                                    </button>
+                                </li>
+                            ))}
+                        </ul>
+                    </>
+                )}
+
             </nav>
+
         </aside>
     )
 }

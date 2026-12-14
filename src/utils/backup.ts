@@ -1,6 +1,6 @@
 import type { Command } from '../types/command'
 import type { Backup } from '../types/backup'
-import { categories } from '../data/categories'
+import { isValidCommandCategory } from '../data/categories'
 
 export function exportBackup(
     commands: Command[],
@@ -22,9 +22,7 @@ export function exportBackup(
     })
 
     const url = URL.createObjectURL(blob)
-
     const link = document.createElement("a")
-
     const date = new Date().toISOString().split("T")[0]
 
     link.href = url
@@ -61,9 +59,7 @@ function isValidCommand(value: unknown): value is Command {
         typeof value.text === "string" &&
         value.text.trim().startsWith("/me ") &&
         typeof value.category === "string" &&
-        categories.includes(value.category) &&
-        value.category !== "Alla kommandon" &&
-        value.category !== "Favoriter"
+        isValidCommandCategory(value.category)
     )
 }
 

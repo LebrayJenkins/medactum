@@ -46,3 +46,9 @@
     color: var(--primary);
     border-color: var(--primary);
 }
+
+/* Legacy categories */
+
+.sidebar .legacy-category-heading {
+    margin-top: 24px;
+}

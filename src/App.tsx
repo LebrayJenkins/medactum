@@ -6,6 +6,10 @@ import Sidebar from './components/Sidebar'
 import CommandList from './components/CommandList'
 import BackupManager from './components/BackupManager'
 import { commands } from './data/commands'
+import {
+    legacyCategories,
+    normalizeCommandCategories
+} from './data/categories'
 import type { Command } from './types/command'
 import type { Backup } from './types/backup'
 import { loadFromStorage, saveToStorage } from './utils/storage'
@@ -32,7 +36,20 @@ function App() {
     )
 
     const [commandList, setCommandList] = useState<Command[]>(() =>
-        loadFromStorage("medcommands-commands", commands)
+        normalizeCommandCategories(
+            loadFromStorage<Command[]>(
+                "medcommands-commands",
+                commands
+            )
+        )
+    )
+
+    const visibleLegacyCategories = legacyCategories.filter(
+        (category) =>
+            category === selectedCategory ||
+            commandList.some(
+                (command) => command.category === category
+            )
     )
 
     useEffect(() => {
@@ -99,7 +116,10 @@ function App() {
 
     function handleImportBackup(backup: Backup) {
 
-        setCommandList(backup.commands)
+        setCommandList(
+            normalizeCommandCategories(backup.commands)
+        )
+
         setFavoriteIds(backup.favoriteIds)
         setSelectedCategory("Alla kommandon")
         setSearchQuery("")
@@ -128,6 +148,9 @@ function App() {
                         <Sidebar
                             selectedCategory={selectedCategory}
                             onCategoryChange={setSelectedCategory}
+                            visibleLegacyCategories={
+                                visibleLegacyCategories
+                            }
                         />
 
                         {!isRpMode && (

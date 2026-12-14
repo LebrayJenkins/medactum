@@ -1,7 +1,10 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 import type { Command } from '../types/command'
-import { categories } from '../data/categories'
+import {
+    commandCategories,
+    legacyCategories
+} from '../data/categories'
 import './CommandForm.css'
 
 interface CommandFormProps {
@@ -20,22 +23,29 @@ function CommandForm({
     initialCommand
 }: CommandFormProps) {
 
-    const [title, setTitle] = useState(initialCommand?.title ?? "")
+    const [title, setTitle] =
+        useState(initialCommand?.title ?? "")
+
     const [text, setText] = useState(
         removeCommandPrefix(initialCommand?.text ?? "")
     )
-    const [category, setCategory] = useState(initialCommand?.category ?? "Ambulans")
+
+    const [category, setCategory] = useState(
+        initialCommand?.category ?? "Olycksplatsen"
+    )
+
     const [error, setError] = useState("")
 
     const isEditing = initialCommand !== undefined
 
-    const availableCategories = categories.filter(
-        (category) =>
-            category !== "Alla kommandon" &&
-            category !== "Favoriter"
-    )
+    const availableCategories =
+        initialCommand &&
+        legacyCategories.includes(initialCommand.category)
+            ? [...commandCategories, initialCommand.category]
+            : commandCategories
 
     function handleSubmit(event: FormEvent<HTMLFormElement>) {
+
         event.preventDefault()
 
         const trimmedTitle = title.trim()
@@ -57,7 +67,7 @@ function CommandForm({
 
         setTitle("")
         setText("")
-        setCategory("Ambulans")
+        setCategory("Olycksplatsen")
         setError("")
     }
 
@@ -65,10 +75,13 @@ function CommandForm({
         <form className="command-form" onSubmit={handleSubmit}>
 
             <h2>
-                {isEditing ? "Redigera kommando" : "Lägg till kommando"}
+                {isEditing
+                    ? "Redigera kommando"
+                    : "Lägg till kommando"}
             </h2>
 
             <div className="form-group">
+
                 <label htmlFor="command-title">
                     Rubrik (frivillig)
                 </label>
@@ -78,17 +91,25 @@ function CommandForm({
                     type="text"
                     placeholder="Ange en rubrik om du vill"
                     value={title}
-                    onChange={(event) => setTitle(event.target.value)}
+                    onChange={(event) =>
+                        setTitle(event.target.value)
+                    }
                 />
+
             </div>
 
             <div className="form-group">
-                <label htmlFor="command-category">Kategori</label>
+
+                <label htmlFor="command-category">
+                    Kategori
+                </label>
 
                 <select
                     id="command-category"
                     value={category}
-                    onChange={(event) => setCategory(event.target.value)}
+                    onChange={(event) =>
+                        setCategory(event.target.value)
+                    }
                     required
                 >
                     {availableCategories.map((category) => (
@@ -97,9 +118,11 @@ function CommandForm({
                         </option>
                     ))}
                 </select>
+
             </div>
 
             <div className="form-group">
+
                 <label htmlFor="command-text">
                     Kommando (/me läggs till automatiskt)
                 </label>
@@ -108,10 +131,13 @@ function CommandForm({
                     id="command-text"
                     placeholder="Exempel: kontrollerar patientens puls"
                     value={text}
-                    onChange={(event) => setText(event.target.value)}
+                    onChange={(event) =>
+                        setText(event.target.value)
+                    }
                     rows={4}
                     required
                 />
+
             </div>
 
             {error && (
@@ -121,7 +147,9 @@ function CommandForm({
             )}
 
             <button type="submit">
-                {isEditing ? "Spara ändringar" : "Spara kommando"}
+                {isEditing
+                    ? "Spara ändringar"
+                    : "Spara kommando"}
             </button>
 
         </form>
