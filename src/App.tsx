@@ -194,6 +194,24 @@ function App() {
 
             )}
 
+            {activeSection === "care-guides" && (
+
+                <main className="section-placeholder">
+
+                    <h2>Vårdguider</h2>
+
+                    <p>
+                        Information, frågor, checklistor och relevanta
+                        kommandon för olika vårdsituationer inom
+                        sjukvårdsrollspel.
+                    </p>
+
+                    <span>Under utveckling</span>
+
+                </main>
+
+            )}
+
             {activeSection === "medications" && (
 
                 <main className="section-placeholder">
@@ -211,23 +229,6 @@ function App() {
 
             )}
 
-            {activeSection === "follow-ups" && (
-
-                <main className="section-placeholder">
-
-                    <h2>Återbesök</h2>
-
-                    <p>
-                        Frågor, checklistor och kommandon
-                        för återbesök inom sjukvårdsrollspel.
-                    </p>
-
-                    <span>Under utveckling</span>
-
-                </main>
-
-            )}
-
             {activeSection === "psychology" && (
 
                 <main className="section-placeholder">
@@ -235,8 +236,9 @@ function App() {
                     <h2>Psykologi</h2>
 
                     <p>
-                        Kunskapsbank, samtalsteknik och
-                        samtalsunderlag för psykologiskt rollspel.
+                        Skapa egna samtalsmallar och frågeformulär.
+                        Bygg en personlig kunskapsbank om psykologi,
+                        psykiska tillstånd och samtalsmetodik inom rollspel.
                     </p>
 
                     <span>Under utveckling</span>

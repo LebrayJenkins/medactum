@@ -2,8 +2,8 @@ import './MainNavigation.css'
 
 export type Section =
     | "commands"
+    | "care-guides"
     | "medications"
-    | "follow-ups"
     | "psychology"
 
 interface MainNavigationProps {
@@ -13,8 +13,8 @@ interface MainNavigationProps {
 
 const sections: { id: Section; label: string }[] = [
     { id: "commands", label: "Kommandon" },
+    { id: "care-guides", label: "Vårdguider" },
     { id: "medications", label: "Läkemedel" },
-    { id: "follow-ups", label: "Återbesök" },
     { id: "psychology", label: "Psykologi" }
 ]
 
